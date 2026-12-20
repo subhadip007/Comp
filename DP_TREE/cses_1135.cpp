@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define max_range 200001
+  
 #define fast_io ios_base::sync_with_stdio(false);cin.tie(NULL)
 
 vector<int> tree[max_range];
