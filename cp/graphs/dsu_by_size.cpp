@@ -2,31 +2,26 @@
 using namespace std;
 
 
-vector<int> parent, size;
+class DSU {
+public:
+  vector<int> p, s;
 
-    //Uses path compression
-    int find(int u) {
-        if (parent[u] == u)
-            return u;
+  DSU(int n) {
+    p.resize(n);
+    iota(p.begin(), p.end(), 0);
+    s.resize(n, 1);
+  }
+  int find(int node) {
+    return node == p[node] ? node : p[node] = find(p[node]);
+  }
+  void unite(int u, int v) {
+    int pu = find(u), pv = find(v);
 
-        return parent[u] = find(parent[u]);
+    if (pu != pv) {
+      if (s[pu] < s[pv])
+        swap(pu, pv); 
+      p[pv] = pu; 
+      s[pu] += s[pv];
     }
-    //union by size
-    void unite(int i,int j){
-        int u = find(i);
-        int v = find(j);
-
-        if(u==v) return;
-
-        int sizeu = size[u];
-        int sizev = size[v];
-
-        if(sizeu<sizev){
-            parent[u] = v;
-            size[v]+=sizeu;
-        }else{
-            parent[v] = u;
-            size[u]+=sizev;
-        }
-        return;
-    }
+  }
+};
